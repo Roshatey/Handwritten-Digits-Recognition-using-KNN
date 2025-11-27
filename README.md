@@ -1,61 +1,46 @@
-Handwritten Digits Recognition using KNN
+# 📝 Handwritten Digits Recognition using KNN
 
-This project demonstrates a simple and effective approach to recognize handwritten digits using the K-Nearest Neighbour (KNN) algorithm with OpenCV.
+A simple and effective **handwritten digit recognition** system built using the K-Nearest Neighbour (KNN) algorithm with OpenCV.
+The project uses OpenCV’s classic digits.png dataset containing 2500 handwritten digits (0–9).
 
-The system is trained using the classic digits.png dataset provided by OpenCV, which contains 2500 handwritten digits (0–9).
-Each digit is processed, flattened, and then passed to the KNN classifier for training and testing.
+## 🚀 Features
 
-🚀 Features
+  - Recognizes handwritten digits using KNN
+  - Uses OpenCV's built-in digits.png dataset
+  - Simple and easy-to-follow code
+  - No deep learning required
+  - Can test custom digits (same size required)
 
-Recognizes handwritten digits using KNN
+## 📦 Requirements
 
-Uses OpenCV's built-in digits.png dataset
-
-Simple and easy to follow code
-
-No deep learning required
-
-Works in real-time for testing custom digits (with same image size)
-
-📦 Requirements
-
-Install the required Python packages:
-
+Install required libraries:
+```bash
 pip install numpy
 pip install opencv-python
+```
+## 📁 Dataset
 
-📁 Dataset
+This project uses:
+```bash
+digits.png → 2500 handwritten digits (50 × 50 grid)
 
-This project uses two images:
+test_digits.png → Digits to test (must match size)
+```
+Note: Test digit images must match the training size.
 
-digits.png → Contains 2500 handwritten digits (50 rows × 50 columns)
+## 🧠 KNN Model Workflow
 
-test_digits.png → Contains digits to be tested (must be same size)
+  Load digits.png
+  Split into 2500 digits
+  Flatten each digit
+  Assign labels (0–9)
+  Train KNN model
+  Preprocess test_digits.png
+  Predict using knn.findNearest()
 
-Note:
-The test digit images must match the size of training digits.
+## 📝 Notes
 
-🧠 KNN Model Workflow
-
-Load the digits image (digits.png)
-
-Split the dataset into 2500 individual digits
-
-Flatten each digit into a single vector
-
-Assign labels (0–9) using np.repeat
-
-Train KNN classifier using cv2.ml.KNearest_create()
-
-
-📝 Notes
-
-K value should be an odd number (e.g., 3, 5, 7)
-
-test_digits.png should have 50 rows (same as training rows)
-
-Flattened input size must match training input size
-
-Test on test_digits.png
-
-Print predicted results
+  - Use odd K values (3, 5, 7)
+  - Test_digits.png must contain 50 rows
+  - Flattened test digit size = training digit size
+  - Predictions printed in terminal
